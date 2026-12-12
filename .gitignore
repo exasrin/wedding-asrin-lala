@@ -43,4 +43,4 @@ yarn-error.log*
 dist-ssr/
 
 # Gambar asli (berat), hanya disimpan lokal
-assets-original/
+assets-original/ 
