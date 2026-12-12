@@ -14,8 +14,8 @@ export function App(): JSX.Element {
     <BrowserRouter>
       <DependencyProvider dependencies={dependencies}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/invitation" element={<InvitationPage />} />
+          <Route path="wedding-asrin-lala/" element={<LandingPage />} />
+          <Route path="wedding-asrin-lala/invitation" element={<InvitationPage />} />
         </Routes>
       </DependencyProvider>
     </BrowserRouter>
