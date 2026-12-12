@@ -29,21 +29,21 @@ export function LandingPage(): JSX.Element {
           {/* Main envelope - center */}
           <div className={styles.envelopeContainer}>
             <img loading="lazy" decoding="async"
-              src="/assets/icon/mail.webp"
+              src="assets/icon/mail.webp"
               alt="envelope"
               className={`${styles.envelope} ${isHovered ? styles.envelopeHover : ''}`}
             />
 
           {/* Flower decoration - top left */}
           <img loading="lazy" decoding="async"
-            src="/assets/icon/flower white.webp"
+            src="assets/icon/flower white.webp"
             alt="flower"
             className={styles.flowerTopLeft}
           />
 
             {/* Seal on envelope */}
             <img loading="lazy" decoding="async"
-              src="/assets/icon/segel 2.webp"
+              src="assets/icon/segel 2.webp"
               alt="seal"
               className={styles.seal}
             />
@@ -51,7 +51,7 @@ export function LandingPage(): JSX.Element {
 
           {/* Ring box - bottom right */}
           <img loading="lazy" decoding="async"
-            src="/assets/icon/ring.webp"
+            src="assets/icon/ring.webp"
             alt="ring"
             className={styles.ring}
           />

@@ -11,11 +11,11 @@ const dependencies = createDependencies();
 
 export function App(): JSX.Element {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/wedding-asrin-lala">
       <DependencyProvider dependencies={dependencies}>
         <Routes>
-          <Route path="wedding-asrin-lala/" element={<LandingPage />} />
-          <Route path="wedding-asrin-lala/invitation" element={<InvitationPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/invitation" element={<InvitationPage />} />
         </Routes>
       </DependencyProvider>
     </BrowserRouter>

@@ -200,7 +200,7 @@ export function InvitationPage(): JSX.Element {
     <div ref={pageRef}>
       {/* Hidden Audio Element: otomatis play, state mengikuti event audio */}
       <audio ref={audioRef} loop preload="auto" {...audioHandlers}>
-        <source src="/assets/music/bs-1.mp3" type="audio/mpeg" />
+        <source src="assets/music/bs-1.mp3" type="audio/mpeg" />
       </audio>
 
       <div className={styles.container}>
@@ -208,14 +208,14 @@ export function InvitationPage(): JSX.Element {
           {/* Main talang - center */}
           <div className={styles.talangContainer}>
             <img
-              src="/assets/icon/talang 2.webp"
+              src="assets/icon/talang 2.webp"
               alt="talang"
               className={styles.talang}
             />
 
             {/* Flower decoration - top left */}
             <img
-              src="/assets/icon/taplak.webp"
+              src="assets/icon/taplak.webp"
               alt="taplak"
               className={styles.taplak}
             />
@@ -234,28 +234,28 @@ export function InvitationPage(): JSX.Element {
 
             {/* Flower decoration - top left */}
             <img
-              src="/assets/icon/flower white.webp"
+              src="assets/icon/flower white.webp"
               alt="flower"
               className={styles.flowerTopLeft}
             />
             {/* Ring box - bottom right */}
             <img
-              src="/assets/icon/flower white 2.webp"
+              src="assets/icon/flower white 2.webp"
               alt="flow1"
               className={styles.flow1}
             />
             <img
-              src="/assets/icon/flower white 2.webp"
+              src="assets/icon/flower white 2.webp"
               alt="flow2"
               className={styles.flow2}
             />
             <img
-              src="/assets/icon/ring.webp"
+              src="assets/icon/ring.webp"
               alt="ring"
               className={styles.ring}
             />
             <img
-              src="/assets/icon/love1.webp"
+              src="assets/icon/love1.webp"
               alt="love2"
               className={styles.love2}
             />
@@ -264,12 +264,12 @@ export function InvitationPage(): JSX.Element {
       </div>
       <div className={styles.container2}>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/piringan 2.webp"
+          src="assets/icon/piringan 2.webp"
           alt="piringan"
           className={styles.piringan2}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/piringan.webp"
+          src="assets/icon/piringan.webp"
           alt="piringan"
           className={styles.piringan}
         />
@@ -282,7 +282,7 @@ export function InvitationPage(): JSX.Element {
           {isPlaying ? "pause music" : "click here"}
         </p>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/music.webp"
+          src="assets/icon/music.webp"
           alt="music"
           className={styles.music}
           data-music-toggle
@@ -292,7 +292,7 @@ export function InvitationPage(): JSX.Element {
       </div>
       <div className={styles.container3}>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/talang photo.webp"
+          src="assets/icon/talang photo.webp"
           alt="talang2"
           className={styles.talang2}
         />
@@ -302,7 +302,7 @@ export function InvitationPage(): JSX.Element {
           Asrin <br />& Lala
         </h1>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/me and u.webp"
+          src="assets/icon/me and u.webp"
           alt="meandu"
           className={styles.meandu}
         />
@@ -323,13 +323,13 @@ export function InvitationPage(): JSX.Element {
         <br />
       </div>
       <div className={styles.container4}>
-        <img loading="lazy" decoding="async" src="/assets/icon/love1.webp" alt="love" className={styles.love} />
+        <img loading="lazy" decoding="async" src="assets/icon/love1.webp" alt="love" className={styles.love} />
         <Countdown />
       </div>
       {/* Countdown Section */}
       <div className={styles.container5}>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/amplop.webp"
+          src="assets/icon/amplop.webp"
           alt="amplop"
           className={styles.amplop}
         />
@@ -337,25 +337,25 @@ export function InvitationPage(): JSX.Element {
           Weeding <br />
           Details
         </h1>
-        <img loading="lazy" decoding="async" src="/assets/icon/peri.webp" alt="peri1" className={styles.peri1} />
-        <img loading="lazy" decoding="async" src="/assets/icon/peri.webp" alt="peri2" className={styles.peri2} />
+        <img loading="lazy" decoding="async" src="assets/icon/peri.webp" alt="peri1" className={styles.peri1} />
+        <img loading="lazy" decoding="async" src="assets/icon/peri.webp" alt="peri2" className={styles.peri2} />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/peniti.webp"
+          src="assets/icon/peniti.webp"
           alt="peniti"
           className={styles.peniti}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/bunga putih.webp"
+          src="assets/icon/bunga putih.webp"
           alt="bunga2"
           className={styles.bunga2}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/bunga putih.webp"
+          src="assets/icon/bunga putih.webp"
           alt="bunga3"
           className={styles.bunga3}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/bunga putih.webp"
+          src="assets/icon/bunga putih.webp"
           alt="bunga1"
           className={styles.bunga1}
         />
@@ -402,17 +402,17 @@ export function InvitationPage(): JSX.Element {
         <h1 className={styles.title5}>Our Love Story</h1>
         <br />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/taplak photo.webp"
+          src="assets/icon/taplak photo.webp"
           alt="taplak2"
           className={styles.taplak2}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/love.webp"
+          src="assets/icon/love.webp"
           alt="love3"
           className={styles.love3}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/ring.webp"
+          src="assets/icon/ring.webp"
           alt="ring2"
           className={styles.ring2}
         />
@@ -461,42 +461,42 @@ export function InvitationPage(): JSX.Element {
       </div>
       <div className={styles.container6}>
         <img loading="lazy" decoding="async"
-          src="/assets/icon/talang 2.webp"
+          src="assets/icon/talang 2.webp"
           alt="talang3"
           className={styles.talang3}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/romawi.webp"
+          src="assets/icon/romawi.webp"
           alt="romawi"
           className={styles.romawi}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/polar1.webp"
+          src="assets/icon/polar1.webp"
           alt="polar1"
           className={styles.polar1}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/polar2.webp"
+          src="assets/icon/polar2.webp"
           alt="polar2"
           className={styles.polar2}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/flower white 2.webp"
+          src="assets/icon/flower white 2.webp"
           alt="flow1"
           className={styles.flow3}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/flower white 2.webp"
+          src="assets/icon/flower white 2.webp"
           alt="flow2"
           className={styles.flow4}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/flower white.webp"
+          src="assets/icon/flower white.webp"
           alt="flower"
           className={styles.flowerbottomRight}
         />
         <img loading="lazy" decoding="async"
-          src="/assets/icon/flower white.webp"
+          src="assets/icon/flower white.webp"
           alt="flower"
           className={styles.flowerbottomRight2}
         />
