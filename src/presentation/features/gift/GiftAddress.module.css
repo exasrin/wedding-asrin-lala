@@ -1,0 +1,204 @@
+.card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(var(--lightbox-backdrop-blur));
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-4);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(56, 32, 20, 0.15);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.iconContainer {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-secondary), rgba(56, 32, 20, 0.8));
+  color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+}
+
+.infoRow {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.infoRow > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-secondary);
+  opacity: 0.6;
+}
+
+.infoRow > div {
+  flex: 1;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--spacing-1) 0;
+}
+
+.value {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+}
+
+.copyButton,
+.mapsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.copyButton {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  grid-column: 1 / -1; /* Full width by default */
+}
+
+.copyButton:hover {
+  background: rgba(56, 32, 20, 0.9);
+  transform: scale(1.02);
+}
+
+.mapsButton {
+  background: transparent;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  grid-column: auto; /* Reset when maps button exists */
+}
+
+/* When maps button exists, make copy button take half width */
+.actions:has(.mapsButton) .copyButton {
+  grid-column: auto;
+}
+
+.mapsButton:hover {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  transform: scale(1.02);
+}
+
+.copyButton:active,
+.mapsButton:active {
+  transform: scale(0.98);
+}
+
+.copyButton:focus-visible,
+.mapsButton:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.copyButton svg,
+.mapsButton svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .card {
+    padding: var(--spacing-3);
+  }
+
+  .iconContainer {
+    width: 40px;
+    height: 40px;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .value {
+    font-size: 0.9375rem;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .copyButton,
+  .mapsButton {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: 0.875rem;
+    grid-column: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .copyButton,
+  .mapsButton {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .copyButton:hover,
+  .mapsButton:hover {
+    transform: none;
+  }
+
+  .copyButton:active,
+  .mapsButton:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,181 @@
+.card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(var(--lightbox-backdrop-blur));
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-4);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(56, 32, 20, 0.15);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: white;
+  padding: 4px;
+}
+
+.bankName {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.content {
+  margin-bottom: var(--spacing-3);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: var(--spacing-2) 0 var(--spacing-1) 0;
+}
+
+.accountName {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.accountNumberRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.accountNumber {
+  font-family: 'Courier New', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+.toggleButton {
+  background: transparent;
+  border: none;
+  color: var(--color-secondary);
+  opacity: 0.5;
+  cursor: pointer;
+  padding: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.toggleButton:hover {
+  opacity: 1;
+  background: rgba(56, 32, 20, 0.05);
+}
+
+.toggleButton:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.copyButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.copyButton:hover {
+  background: rgba(56, 32, 20, 0.9);
+  transform: scale(1.02);
+}
+
+.copyButton:active {
+  transform: scale(0.98);
+}
+
+.copyButton:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.copyButton svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .card {
+    padding: var(--spacing-3);
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bankName {
+    font-size: 1.125rem;
+  }
+
+  .accountNumber {
+    font-size: 1.125rem;
+  }
+
+  .copyButton {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .toggleButton,
+  .copyButton {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .copyButton:hover {
+    transform: none;
+  }
+
+  .copyButton:active {
+    transform: none;
+  }
+}

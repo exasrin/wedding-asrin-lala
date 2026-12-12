@@ -1,0 +1,93 @@
+.countdownContainer {
+  text-align: center;
+  padding: var(--spacing-8) var(--spacing-4);
+  background: var(--color-primary);
+  overflow: hidden;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 3vw, 2.25rem);
+  font-weight: 400;
+  color: var(--color-secondary);
+  opacity: 0.75;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 var(--spacing-1) 0;
+  white-space: nowrap;
+}
+
+/* Baris waktu: unit (angka + label) dipisah titik dua */
+.timeDisplay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.number,
+.separator {
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Warna angka bergantian seperti referensi */
+.numberDark {
+  color: var(--color-secondary);
+}
+
+.numberLight {
+  color: #7a5c46;
+}
+
+.separator {
+  color: var(--color-secondary);
+  margin: 0 clamp(0.35rem, 1.5vw, 1.25rem);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: clamp(0.625rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .countdownContainer {
+    padding: var(--spacing-1) var(--spacing-1);
+  }
+
+  .title {
+    letter-spacing: 0.03em;
+  }
+
+  .separator {
+    margin: 0 0.3rem;
+  }
+
+  .label {
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdownContainer {
+    transition: none;
+  }
+}

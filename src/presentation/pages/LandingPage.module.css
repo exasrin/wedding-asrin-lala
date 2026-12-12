@@ -1,0 +1,249 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/assets/background/bg-1.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  margin: 0;
+  animation: fadeIn 0.8s ease-out 0.2s forwards;
+}
+
+.title {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.4s forwards;
+}
+
+/* Envelope wrapper - clickable area */
+.envelopeWrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  width: clamp(300px, 50vw, 500px);
+  height: clamp(300px, 50vw, 500px);
+  flex-shrink: 0;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.6s forwards;
+}
+
+.envelopeWrapper:hover {
+  transform: scale(1.05);
+}
+
+/* Envelope container - central piece */
+.envelopeContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+.envelopeHover {
+  transform: translateY(-5px);
+}
+
+/* Seal on envelope - centered on the envelope flap */
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 15%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Flower decorations - top left corner - FIXED SIZE */
+.flowerTopLeft {
+  position: absolute;
+  top: 8%;
+  left: -8%;
+  width: 75%;
+  min-width: 150px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  animation: fadeIn 0.8s ease-out 0.6s forwards;
+}
+
+/* Ring box - bottom right corner - FIXED SIZE */
+.ring {
+  position: absolute;
+  bottom: 20%;
+  right: 10%;
+  width: 30%;
+  min-width: 90px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.6s forwards;
+}
+
+/* Invite text */
+.inviteText {
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.8s forwards;
+}
+
+.inviteTitle {
+  font-family: var(--font-script);
+  font-size: var(--font-size-2xl);
+  margin: 0 0 0.5rem 0;
+  color: white;
+}
+
+.inviteSubtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  text-transform: lowercase;
+  margin: 0;
+}
+
+/* Guest name */
+.guestName {
+  padding: 1.5rem 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  min-width: 280px;
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 1s forwards;
+}
+
+.guestName p:first-child {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  opacity: 0.8;
+  margin: 0 0 0.5rem 0;
+}
+
+.guestNameText {
+  font-family: var(--font-script);
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  color: white;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .content {
+    gap: 0.75rem;
+  }
+
+  .subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .guestName {
+    min-width: 240px;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .subtitle,
+  .title,
+  .envelopeWrapper,
+  .flowerTopLeft,
+  .ring,
+  .inviteText,
+  .guestName {
+    animation: none;
+    opacity: 1;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
