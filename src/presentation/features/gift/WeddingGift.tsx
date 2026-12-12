@@ -15,13 +15,13 @@ export function WeddingGift(): JSX.Element {
           bankName="Bank BRI"
           accountName="Asrin"
           accountNumber="305601048504535"
-          bankLogo="/assets/icon/bri.webp"
+          bankLogo="assets/icon/bri.webp"
         />
         <BankAccount
           bankName="Bank BCA"
           accountName="Al Faathir Rasyid Sulaiman"
           accountNumber="7912053256"
-          bankLogo="/assets/icon/bca.webp"
+          bankLogo="assets/icon/bca.webp"
         />
       </div>
 
