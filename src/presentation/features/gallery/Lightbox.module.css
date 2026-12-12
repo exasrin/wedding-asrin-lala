@@ -1,215 +1,100 @@
 .lightbox {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: var(--z-modal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-overlay);
-  animation: fadeIn var(--duration-normal) var(--ease-out);
-  overflow-y: auto; /* Enable scrolling */
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling di iOS */
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
 }
 
 .slideContainer {
-  position: relative;
-  width: 100%;
-  min-height: 100vh; /* Pastikan container minimal setinggi viewport */
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 20px 100px; /* Space untuk close button & dots */
+  padding: 64px 16px;
+  box-sizing: border-box;
+  /* geser horizontal ditangani JavaScript, bukan browser */
   touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
 
 .slide {
-  max-width: 90vw;
-  max-height: 85vh;
-  width: auto;
-  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  user-select: none;
-  animation: scaleIn var(--duration-normal) var(--ease-out);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  -webkit-user-drag: none;
 }
 
-/* Mobile adjustments */
-@media (max-width: 1023px) {
-  .slideContainer {
-    padding: 70px 10px 90px;
-  }
+.closeButton,
+.navButton {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
 
-  .slide {
-    max-width: 95vw;
-    max-height: 80vh;
-  }
+.closeButton:hover,
+.navButton:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .closeButton {
-  position: fixed; /* Fixed agar selalu terlihat saat scroll */
-  top: var(--spacing-2);
-  right: var(--spacing-2);
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-full);
-  color: var(--color-white);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
-  z-index: calc(var(--z-modal) + 10);
-}
-
-.closeButton:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.closeButton:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 2px;
+  top: 12px;
+  right: 12px;
 }
 
 .navButton {
-  position: fixed; /* Fixed untuk desktop */
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-full);
-  color: var(--color-white);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
-  z-index: calc(var(--z-modal) + 5);
 }
 
-.navButton:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+.previous {
+  left: 12px;
 }
 
-.navButton:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 2px;
-}
-
-.navButton.previous {
-  left: var(--spacing-2);
-}
-
-.navButton.next {
-  right: var(--spacing-2);
-}
-
-.navButton:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
+.next {
+  right: 12px;
 }
 
 .dots {
-  position: fixed; /* Fixed agar selalu terlihat */
-  bottom: var(--spacing-3);
-  left: 50%;
-  transform: translateX(-50%);
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 0;
+  right: 0;
   display: flex;
-  gap: var(--spacing-1);
-  z-index: calc(var(--z-modal) + 10);
-  background: rgba(0, 0, 0, 0.3);
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(10px);
-  max-width: 90vw;
-  overflow-x: auto;
-  scrollbar-width: none; /* Firefox */
-}
-
-.dots::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  min-width: 8px; /* Prevent shrinking */
-  border-radius: var(--radius-full);
-  background-color: rgba(255, 255, 255, 0.4);
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.dot.active {
-  background-color: var(--color-white);
-  transform: scale(1.3);
+.active {
+  background: #fff;
 }
 
-.dot:hover {
-  background-color: rgba(255, 255, 255, 0.7);
-}
-
+.closeButton:focus-visible,
+.navButton:focus-visible,
 .dot:focus-visible {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid #fff;
   outline-offset: 2px;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@media (max-width: 1023px) {
-  .navButton {
-    display: none; /* Hide nav buttons di mobile, pakai swipe */
-  }
-
-  .closeButton {
-    width: 40px;
-    height: 40px;
-    top: 10px;
-    right: 10px;
-  }
-
-  .dots {
-    bottom: 20px;
-    padding: 6px 12px;
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    min-width: 6px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lightbox,
-  .slide {
-    animation: none;
-  }
 }

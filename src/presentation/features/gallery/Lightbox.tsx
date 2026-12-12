@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Photo } from '../../../domain/entities/Photo';
-import { useSwipe } from '../../hooks/useSwipe';
 import styles from './Lightbox.module.css';
 
 interface LightboxProps {
@@ -12,6 +12,9 @@ interface LightboxProps {
   onGoTo: (index: number) => void;
 }
 
+// Jarak geser minimum (px) agar dianggap swipe
+const SWIPE_THRESHOLD = 50;
+
 export function Lightbox({
   photos,
   currentIndex,
@@ -21,12 +24,9 @@ export function Lightbox({
   onGoTo,
 }: LightboxProps): JSX.Element {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const didSwipe = useRef(false);
   const currentPhoto = photos[currentIndex];
-
-  const swipeHandlers = useSwipe({
-    onSwipeLeft: onNext,
-    onSwipeRight: onPrevious,
-  });
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -47,22 +47,70 @@ export function Lightbox({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, onNext, onPrevious]);
 
+  // Pointer events: berlaku untuk sentuhan (HP) dan mouse (desktop)
+  const handlePointerDown = (e: React.PointerEvent): void => {
+    didSwipe.current = false;
+    swipeStart.current = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent): void => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || !e.isPrimary) return;
+
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+
+    didSwipe.current = true;
+    if (dx < 0) {
+      onNext();
+    } else {
+      onPrevious();
+    }
+  };
+
+  const handlePointerCancel = (): void => {
+    swipeStart.current = null;
+  };
+
+  // Klik area gelap di luar gambar akan menutup lightbox (kecuali habis swipe)
   const handleBackdropClick = (e: React.MouseEvent): void => {
-    if (e.target === e.currentTarget) {
+    if (e.target === e.currentTarget && !didSwipe.current) {
       onClose();
     }
   };
 
-  return (
+  // Portal ke body agar position: fixed tidak terpengaruh elemen induk
+  return createPortal(
     <div
       className={styles.lightbox}
       role="dialog"
       aria-modal="true"
       aria-label="Photo gallery lightbox"
-      onClick={handleBackdropClick}
     >
+      <div
+        className={styles.slideContainer}
+        onClick={handleBackdropClick}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+      >
+        {currentPhoto && (
+          <img
+            key={currentPhoto.url}
+            src={currentPhoto.url}
+            alt={currentPhoto.alt}
+            className={styles.slide}
+            decoding="async"
+            draggable={false}
+          />
+        )}
+      </div>
+
       <button
         ref={closeButtonRef}
+        type="button"
         className={styles.closeButton}
         onClick={onClose}
         aria-label="Close lightbox"
@@ -73,6 +121,7 @@ export function Lightbox({
       </button>
 
       <button
+        type="button"
         className={`${styles.navButton} ${styles.previous}`}
         onClick={onPrevious}
         aria-label="Previous photo"
@@ -82,18 +131,8 @@ export function Lightbox({
         </svg>
       </button>
 
-      <div
-        className={styles.slideContainer}
-        {...swipeHandlers}
-      >
-        <img loading="lazy" decoding="async"
-          src={currentPhoto.url}
-          alt={currentPhoto.alt}
-          className={styles.slide}
-        />
-      </div>
-
       <button
+        type="button"
         className={`${styles.navButton} ${styles.next}`}
         onClick={onNext}
         aria-label="Next photo"
@@ -107,6 +146,7 @@ export function Lightbox({
         {photos.map((_, index) => (
           <button
             key={index}
+            type="button"
             className={`${styles.dot} ${index === currentIndex ? styles.active : ''}`}
             onClick={() => onGoTo(index)}
             aria-label={`Go to photo ${index + 1}`}
@@ -114,6 +154,7 @@ export function Lightbox({
           />
         ))}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
