@@ -4,6 +4,7 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+  base: '/wedding-asrin-lala/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
