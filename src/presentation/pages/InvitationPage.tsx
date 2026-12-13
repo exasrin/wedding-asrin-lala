@@ -224,7 +224,7 @@ export function InvitationPage(): JSX.Element {
               Asrin <br />& Lala
             </h1>
             <p className={styles.subtitle}>
-              <b>are getting merried</b>
+              <b>are getting married</b>
               <br />
               <br />
               20 Desember 2026
